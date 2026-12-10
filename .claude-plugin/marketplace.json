@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "swift-security-skill",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "owner": {
     "name": "Ivan Magda"
   },

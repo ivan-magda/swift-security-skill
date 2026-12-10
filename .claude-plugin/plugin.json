@@ -1,6 +1,6 @@
 {
   "name": "swift-security-expert",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Expert guidance for Apple Keychain Services, biometric authentication, CryptoKit cryptography, credential lifecycle management, certificate trust, and OWASP compliance mapping.",
   "author": {
     "name": "Ivan Magda"
