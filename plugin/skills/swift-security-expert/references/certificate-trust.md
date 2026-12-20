@@ -290,13 +290,9 @@ Generate expected SPKI hashes from the command line:
 openssl x509 -in cert.pem -noout -pubkey | \
   openssl pkey -pubin -outform der | \
   openssl dgst -sha256 -binary | openssl enc -base64
-
-# From a live server:
-openssl s_client -connect api.example.com:443 </dev/null 2>/dev/null | \
-  openssl x509 -pubkey -noout | \
-  openssl pkey -pubin -outform der | \
-  openssl dgst -sha256 -binary | openssl enc -base64
 ```
+
+For a remote endpoint, see the [server certificate example](https://github.com/ivan-magda/swift-security-skill/blob/0b23058a13337e85c824a6a7a1225d6c94292777/examples/security-workflows.md#server-certificate). Verify the certificate through a trusted channel before using its hash as a pin.
 
 ### NSPinnedDomains — declarative pinning, zero code (iOS 14+)
 

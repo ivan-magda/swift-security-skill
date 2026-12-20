@@ -136,6 +136,8 @@ For a Claude Project, include the 14 Markdown guides in `references/` with `SKIL
 
 ## Project Structure
 
+The [signing and server certificate examples](examples/security-workflows.md) live in the repository. The installed skill contains the simulator test plan example and the local PEM command.
+
 ```
 swift-security-skill/
 ├── plugin/.claude-plugin/            # Claude Code manifest and icon

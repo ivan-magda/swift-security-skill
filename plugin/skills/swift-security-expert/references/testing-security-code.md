@@ -527,6 +527,8 @@ Running keychain tests in CI is the most error-prone part. The `-25308` (`errSec
 
 ### GitHub Actions
 
+Use a simulator-safe test plan for pull requests. Keep signing credentials out of jobs that run untrusted code.
+
 ```yaml
 name: iOS CI
 on: [push, pull_request]
@@ -535,32 +537,14 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Create temporary keychain
-        env:
-          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
-        run: |
-          KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
-          security create-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
-          security set-keychain-settings -lut 21600 $KEYCHAIN_PATH
-          security unlock-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
-          security list-keychain -d user -s $KEYCHAIN_PATH
-          # Import cert + CRITICAL partition list step
-          echo -n "$BUILD_CERTIFICATE_BASE64" | base64 --decode -o $RUNNER_TEMP/cert.p12
-          security import $RUNNER_TEMP/cert.p12 -P "$P12_PASSWORD" \
-            -A -t cert -f pkcs12 -k $KEYCHAIN_PATH
-          security set-key-partition-list -S apple-tool:,apple: \
-            -k "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
       - name: Run simulator-safe tests
         run: |
           xcodebuild test -scheme MyApp \
             -destination 'platform=iOS Simulator,name=iPhone 16' \
             -testPlan CITests
-      - name: Cleanup
-        if: always()
-        run: security delete-keychain $RUNNER_TEMP/app-signing.keychain-db
 ```
 
-**`security set-key-partition-list` must be called after importing certificates** — this is the step most people miss. Without it, `codesign` hangs indefinitely waiting for a GUI prompt. The `-A` flag on import grants access to all applications, necessary in CI.
+For a trusted signing job, create a temporary keychain on an isolated runner, import the signing identity and configure the key partition list after import. Clean up even if the job fails. The [signing example](https://github.com/ivan-magda/swift-security-skill/blob/0b23058a13337e85c824a6a7a1225d6c94292777/examples/security-workflows.md#signing-on-a-macos-runner) shows the workflow and links to GitHub’s setup instructions. A signing keychain does not exercise the device’s Data Protection keychain.
 
 **Xcode Cloud:** Uses ephemeral environments — no manual `security create-keychain`. Apple manages signing automatically. Ensure Keychain Sharing capability is enabled. The `-25308` error is common when SPM tries to save credentials.
 
