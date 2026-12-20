@@ -88,8 +88,8 @@ API keys compiled into Swift appear in the binary's `__TEXT.__cstring` segment â
 
 ```swift
 class PaymentService {
-    private let stripeKey = "sk_live_51H7bK2E..."   // In binary
-    private let firebaseKey = "AIzaSyB..."            // In binary
+    private let stripeKey = "YOUR_STRIPE_SECRET"   // In binary
+    private let firebaseKey = "YOUR_FIREBASE_API_KEY"            // In binary
 
     func charge(amount: Int) async throws {
         var request = URLRequest(

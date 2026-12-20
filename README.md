@@ -1,6 +1,8 @@
 # Swift Security Expert
 
-An AI agent skill for secure credential storage and cryptography on Apple platforms: Keychain Services, biometric authentication, CryptoKit, Secure Enclave, certificate trust, and OWASP compliance for iOS, macOS, tvOS, watchOS, and visionOS (iOS 13 through 26+).
+An AI agent skill for secure credential storage and cryptography on Apple platforms. It covers Keychain Services, biometrics, CryptoKit, Secure Enclave, certificate trust and OWASP compliance.
+
+Use it on iOS, macOS, tvOS, watchOS and visionOS. The iOS guidance spans iOS 13 through 26+.
 
 ## Table of Contents
 
@@ -9,6 +11,8 @@ An AI agent skill for secure credential storage and cryptography on Apple platfo
 - [Features](#features)
 - [Installation](#installation)
 - [Usage](#usage)
+- [Troubleshooting](#troubleshooting)
+- [Support](#support)
 - [Project Structure](#project-structure)
 - [Contributing](#contributing)
 - [License](#license)
@@ -90,23 +94,29 @@ To enable it for everyone working in a repository, add this to `.claude/settings
 }
 ```
 
-### Claude Projects
+### Claude Projects (reference material)
 
-Upload the contents of the `swift-security-expert/` folder (`SKILL.md` and every file under `references/`) to a Claude Project's knowledge base.
+To use the guides as project knowledge, upload the contents of the [`plugin/skills/swift-security-expert/`](plugin/skills/swift-security-expert/) folder (`SKILL.md` and every file under `references/`) to a Claude Project's knowledge base. This gives Claude the reference files without registering a skill command.
 
 ### Manual install
 
 1. Clone this repository.
-2. Install or symlink the `swift-security-expert/` folder following your tool's skill installation docs.
+2. Install or symlink the [`plugin/skills/swift-security-expert/`](plugin/skills/swift-security-expert/) folder following your tool's skill installation docs.
 3. Ask your agent to use the "swift security expert" skill for security tasks.
 
 For where each tool expects skills to live, see the [Codex](https://developers.openai.com/codex/skills/#where-to-save-skills), [Claude](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#using-skills), and [Cursor](https://cursor.com/docs/context/skills#enabling-skills) docs.
+
+If you linked the old `swift-security-expert/` directory, update the link to `plugin/skills/swift-security-expert/`.
 
 ## Usage
 
 The skill activates when a task touches Apple-platform security: Keychain queries and `OSStatus` errors, biometric authentication, CryptoKit, Secure Enclave, credential storage, certificate pinning, keychain sharing, migrating secrets out of `UserDefaults` or plists, or OWASP MASVS/MASTG compliance. Most agents pick it up from the task itself. You can also name it:
 
 > Use the swift security expert skill and review the current security code for authentication bypasses, credential storage issues, and cryptographic correctness.
+
+> Use swift-security-expert to plan a migration from UserDefaults to Keychain. Account for an interrupted write.
+
+> Use swift-security-expert to design a Keychain wrapper that reports OSStatus errors and works with a test double.
 
 `SKILL.md` is the router. It reads the intent behind the task and follows one of three branches:
 
@@ -116,11 +126,22 @@ The skill activates when a task touches Apple-platform security: Keychain querie
 
 When it is working, the agent treats `SKILL.md` as the router and loads only the reference files the task needs instead of pulling in all fourteen.
 
+## Troubleshooting
+
+For a Claude Project, include the 14 Markdown guides in `references/` with `SKILL.md`. Run `npx skills list` in your project or `npx skills list -g` for global installs. In Claude Code, check `claude plugin details swift-security-expert@swift-security-skill`. Refresh the marketplace and update the plugin if you see an older version.
+
+## Support
+
+[Open a GitHub issue](https://github.com/ivan-magda/swift-security-skill/issues) with the install method, tool version and a minimal example. Remove private data from any code or logs.
+
 ## Project Structure
+
+The [Class B file protection example](examples/security-workflows.md#file-protection) identifies Apple’s `NSFileProtectionCompleteUnlessOpen` constant. The [signing and server certificate examples](examples/security-workflows.md) live in the repository. The installed skill contains the simulator test plan example and the local PEM command.
 
 ```
 swift-security-skill/
-├── swift-security-expert/
+├── plugin/.claude-plugin/            # Claude Code manifest and icon
+├── plugin/skills/swift-security-expert/
 │   ├── SKILL.md                      # Router: decision tree, core guidelines, behavioral rules
 │   └── references/
 │       ├── keychain-fundamentals.md       # SecItem* CRUD, OSStatus, actor wrappers, macOS TN3137
@@ -138,7 +159,6 @@ swift-security-skill/
 │       ├── testing-security-code.md       # Protocol mocks, CI/CD, Swift Testing
 │       └── compliance-owasp-mapping.md    # OWASP Mobile Top 10, MASVS, MASTG
 ├── .claude-plugin/
-│   ├── plugin.json                   # Claude Code plugin manifest
 │   └── marketplace.json              # Claude Code marketplace catalog
 ├── AGENTS.md                         # Repo-level agent onboarding (CLAUDE.md symlinks here)
 ├── tests/                            # Test plans for the review/improve/implement workflows

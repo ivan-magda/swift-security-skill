@@ -299,7 +299,7 @@ actor MigrationCoordinator {
             service: serviceName
         )
         // Check for critical failures (non-nil keys that didn't migrate)
-        let failures = results.filter { !$0.succeeded }
+        let failures = results.filter { result in !result.succeeded }
         if !failures.isEmpty {
             os_log(.error, log: .migration,
                    "V1 migration: %d keys failed", failures.count)
@@ -681,7 +681,7 @@ actor MockMigrationKeychain: MigrationKeychainProtocol {
         ["authToken"], service: "com.myapp"
     )
 
-    #expect(results.contains(where: { !$0.succeeded }))
+    #expect(results.contains(where: { result in !result.succeeded }))
     #expect(defaults.string(forKey: "authToken") == "secret-token") // Still intact
 }
 ```

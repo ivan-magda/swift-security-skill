@@ -260,7 +260,7 @@ For quantum resilience, prefer `.bits256`. Grover's algorithm halves effective s
 
 ```swift
 // NEVER — passwords have ~20-40 bits of entropy, not 256
-let key = SymmetricKey(data: "MyPassword123".data(using: .utf8)!)
+let key = SymmetricKey(data: "YOUR_PASSWORD".data(using: .utf8)!)
 // Trivially brute-forceable via dictionary attack — no computational cost barrier, no salt
 ```
 
@@ -273,7 +273,7 @@ import CommonCrypto
 import CryptoKit
 
 // Step 1: PBKDF2 stretches the low-entropy password
-let password = "MyPassword123"
+let password = "YOUR_PASSWORD"
 let salt = Data((0..<32).map { _ in UInt8.random(in: 0...255) })
 var derivedBytes = [UInt8](repeating: 0, count: 32)
 

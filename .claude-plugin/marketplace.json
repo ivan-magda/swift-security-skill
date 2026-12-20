@@ -1,17 +1,17 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "swift-security-skill",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "owner": {
     "name": "Ivan Magda"
   },
   "metadata": {
-    "description": "Expert guidance for Apple Keychain Services, biometric authentication, CryptoKit, credential storage, certificate trust, and OWASP compliance."
+    "description": "An AI agent skill for secure credential storage and cryptography on Apple platforms. It covers Keychain Services, biometrics, CryptoKit, Secure Enclave, certificate trust and OWASP compliance."
   },
   "plugins": [
     {
       "name": "swift-security-expert",
-      "description": "Expert guidance for Apple Keychain Services, biometric authentication, CryptoKit cryptography, credential lifecycle management, certificate trust, and OWASP compliance mapping.",
+      "description": "An AI agent skill for secure credential storage and cryptography on Apple platforms. It covers Keychain Services, biometrics, CryptoKit, Secure Enclave, certificate trust and OWASP compliance.",
       "repository": "https://github.com/ivan-magda/swift-security-skill",
       "author": {
         "name": "Ivan Magda"
@@ -28,7 +28,11 @@
         "biometric",
         "owasp"
       ],
-      "source": "./"
+      "source": "./plugin",
+      "version": "1.0.2",
+      "skills": [
+        "./skills/swift-security-expert"
+      ]
     }
   ]
 }

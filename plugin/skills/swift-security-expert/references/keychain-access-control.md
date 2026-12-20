@@ -383,7 +383,7 @@ func fetchTokenInBackground() -> String? {
 
 ## macOS: `kSecUseDataProtectionKeychain`
 
-macOS has **two keychain implementations** (per TN3137): the legacy file-based keychain (`~/Library/Keychains/login.keychain-db`) and the modern Data Protection keychain. The `SecItem` API defaults to the **legacy** keychain on macOS.
+macOS has **two keychain implementations** (per TN3137): the legacy file-based login keychain and the modern Data Protection keychain. The `SecItem` API defaults to the **legacy** keychain on macOS.
 
 Set `kSecUseDataProtectionKeychain: true` in every macOS keychain query to target the modern keychain. Without it:
 
@@ -414,7 +414,7 @@ The keychain and file system share the same Data Protection architecture but exp
 
 **`NSFileProtectionComplete`** (Class A) = `kSecAttrAccessibleWhenUnlocked`. File inaccessible while locked. Class key discarded ~10 seconds after lock.
 
-**`NSFileProtectionCompleteUnlessOpen`** (Class B) = **No keychain equivalent.** Uses asymmetric ECDH (Curve25519) to allow already-opened files to continue being written while locked. Designed for background downloads (e.g., mail attachment download continues writing to an already-open file).
+**[Class B file protection](https://support.apple.com/guide/security/secb010e978a/web)** has no direct keychain equivalent. Apple uses ECDH over Curve25519 for this class. Check the Class B row of Apple’s table for the exact Foundation constant before writing code. An app can keep writing to an open file after the device locks, for example during a background download. Once the app closes the file, it must wait for unlock to reopen it.
 
 **`NSFileProtectionCompleteUntilFirstUserAuthentication`** (Class C) = `kSecAttrAccessibleAfterFirstUnlock`. The default for third-party app files when no explicit protection is set. Available after first unlock.
 
