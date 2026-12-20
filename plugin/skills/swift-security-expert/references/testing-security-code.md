@@ -544,7 +544,7 @@ jobs:
             -testPlan CITests
 ```
 
-For a trusted signing job, create a temporary keychain on an isolated runner, import the signing identity and configure the key partition list after import. Clean up even if the job fails. The [signing example](https://github.com/ivan-magda/swift-security-skill/blob/0b23058a13337e85c824a6a7a1225d6c94292777/examples/security-workflows.md#signing-on-a-macos-runner) shows the workflow and links to GitHub’s setup instructions. A signing keychain does not exercise the device’s Data Protection keychain.
+For a trusted signing job, create a temporary keychain on an isolated runner, import the signing identity and run `security set-key-partition-list` after import. Clean up even if the job fails. The [signing example](https://github.com/ivan-magda/swift-security-skill/blob/0b23058a13337e85c824a6a7a1225d6c94292777/examples/security-workflows.md#signing-on-a-macos-runner) shows the workflow and links to GitHub’s setup instructions. A signing keychain does not exercise the device’s Data Protection keychain.
 
 **Xcode Cloud:** Uses ephemeral environments — no manual `security create-keychain`. Apple manages signing automatically. Ensure Keychain Sharing capability is enabled. The `-25308` error is common when SPM tries to save credentials.
 
@@ -758,7 +758,7 @@ Three insights most guides miss: (1) the simulator silently returns biometric-pr
 4. **Secure Enclave guard** — All SE tests use `try XCTSkipUnless(SecureEnclave.isAvailable, ...)` or protocol-based fallback; never call `SecureEnclave.P256.*` unconditionally
 5. **Biometric mock** — `LAContext` wrapped behind protocol or subclass mock; tests cover success, user cancel, lockout, and not-enrolled scenarios
 6. **Simulator/device split** — Two Xcode test plans: `CITests` (mock-based, simulator-safe) and `DeviceTests` (real keychain, SE, biometrics on physical device)
-7. **CI keychain setup** — GitHub Actions calls `security set-key-partition-list` after cert import; test target has host app with Keychain Sharing capability enabled
+7. **CI keychain setup** — Keep signing secrets out of simulator-only PR tests. For signing jobs that import a certificate, check `security set-key-partition-list` after import. For device integration tests, verify the host app has the necessary Keychain Sharing capability.
 8. **CryptoKit round-trips** — Encrypt→decrypt and sign→verify tests for AES-GCM, ChaChaPoly, P256, Curve25519; wrong-key failure tests included
 9. **Error path coverage** — Every `OSStatus` code the app can encounter has a corresponding test with injected mock failure
 10. **Migration testing** — UserDefaults→Keychain migration tested with isolated `UserDefaults(suiteName:)` and mock keychain; verifies source cleared after migration

@@ -94,9 +94,9 @@ To enable it for everyone working in a repository, add this to `.claude/settings
 }
 ```
 
-### Claude Projects
+### Claude Projects (reference material)
 
-Upload the contents of the [`plugin/skills/swift-security-expert/`](plugin/skills/swift-security-expert/) folder (`SKILL.md` and every file under `references/`) to a Claude Project's knowledge base.
+To use the guides as project knowledge, upload the contents of the [`plugin/skills/swift-security-expert/`](plugin/skills/swift-security-expert/) folder (`SKILL.md` and every file under `references/`) to a Claude Project's knowledge base. This gives Claude the reference files without registering a skill command.
 
 ### Manual install
 
@@ -136,7 +136,7 @@ For a Claude Project, include the 14 Markdown guides in `references/` with `SKIL
 
 ## Project Structure
 
-The [signing and server certificate examples](examples/security-workflows.md) live in the repository. The installed skill contains the simulator test plan example and the local PEM command.
+The [Class B file protection example](examples/security-workflows.md#file-protection) identifies Apple’s `NSFileProtectionCompleteUnlessOpen` constant. The [signing and server certificate examples](examples/security-workflows.md) live in the repository. The installed skill contains the simulator test plan example and the local PEM command.
 
 ```
 swift-security-skill/

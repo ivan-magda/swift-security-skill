@@ -414,7 +414,7 @@ The keychain and file system share the same Data Protection architecture but exp
 
 **`NSFileProtectionComplete`** (Class A) = `kSecAttrAccessibleWhenUnlocked`. File inaccessible while locked. Class key discarded ~10 seconds after lock.
 
-**[Class B file protection](https://support.apple.com/guide/security/secb010e978a/web)** has no direct keychain equivalent. An app can keep writing to an open file after the device locks, for example during a background download. Once the app closes the file, it must wait for unlock to reopen it.
+**[Class B file protection](https://support.apple.com/guide/security/secb010e978a/web)** has no direct keychain equivalent. Apple uses ECDH over Curve25519 for this class. Check the Class B row of Apple’s table for the exact Foundation constant before writing code. An app can keep writing to an open file after the device locks, for example during a background download. Once the app closes the file, it must wait for unlock to reopen it.
 
 **`NSFileProtectionCompleteUntilFirstUserAuthentication`** (Class C) = `kSecAttrAccessibleAfterFirstUnlock`. The default for third-party app files when no explicit protection is set. Available after first unlock.
 
