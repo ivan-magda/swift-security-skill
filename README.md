@@ -4,52 +4,14 @@ An AI agent skill for secure credential storage and cryptography on Apple platfo
 
 ## Table of Contents
 
+- [Installation](#installation)
 - [Background](#background)
 - [Philosophy](#philosophy)
 - [Features](#features)
-- [Installation](#installation)
 - [Usage](#usage)
 - [Project Structure](#project-structure)
 - [Contributing](#contributing)
 - [License](#license)
-
-## Background
-
-AI coding assistants are unreliable on Apple security code. They reach for `UserDefaults` to hold tokens, gate access on a patchable `LAContext.evaluatePolicy()` boolean, drop `OSStatus` return codes on the floor, and reuse AES-GCM nonces. Each of these is a real vulnerability, not a style problem.
-
-This skill gives an agent the defaults and review guidance it needs to avoid those mistakes. It covers reviewing existing Swift security code, modernizing legacy storage, and implementing Keychain, biometric, and CryptoKit features from scratch. The guidance comes from Apple documentation, DTS engineer posts (Quinn "The Eskimo!"), WWDC sessions, and the OWASP MASTG rather than from the model's own recall.
-
-## Philosophy
-
-- **Non-opinionated.** It supplies verified patterns and Apple-documented behavior rather than mandating one architecture. Where several valid options exist (P256 vs Curve25519, AES-GCM vs ChaChaPoly, actor vs serial queue), it presents the tradeoffs and lets you choose.
-- **Correctness over coverage.** Reference files pair correct and incorrect examples and explain why the wrong one fails.
-- **Grounded.** Every non-obvious claim cites Apple docs, a WWDC session, or an OWASP control. The skill does not invent session numbers or version requirements.
-- **Built for work.** It targets review, fixes, and implementation, with a severity rating and an iOS version tag on every recommendation.
-
-## Features
-
-The skill covers fourteen client-side security domains. Each maps to a reference file the agent loads when the task needs it.
-
-| Domain | Risk | Key APIs |
-| --- | --- | --- |
-| Keychain Fundamentals | CRITICAL | `SecItemAdd`, `SecItemCopyMatching`, `SecItemUpdate`, `SecItemDelete`, `OSStatus` |
-| Keychain Item Classes | HIGH | `kSecClassGenericPassword`, `kSecClassInternetPassword`, `kSecClassKey`, `kSecClassCertificate`, `kSecClassIdentity` |
-| Keychain Access Control | CRITICAL | `kSecAttrAccessible*` (7 levels), `SecAccessControlCreateWithFlags`, `NSFileProtection` |
-| Biometric Authentication | CRITICAL | `LAContext`, `evaluatePolicy`, `SecAccessControlCreateWithFlags`, `.biometryCurrentSet`, `.biometryAny` |
-| Secure Enclave | HIGH | `SecureEnclave.P256.Signing.PrivateKey`, `SecureEnclave.isAvailable`, `kSecAttrTokenIDSecureEnclave` |
-| CryptoKit — Symmetric | HIGH | `SHA256`–`SHA3_256`, `HMAC`, `AES.GCM`, `ChaChaPoly`, `SymmetricKey` |
-| CryptoKit — Public Key | HIGH | `P256`, `P384`, `Curve25519`, `HKDF`, `HPKE` (iOS 17+), `MLKEM768`, `MLDSA65` (iOS 26+) |
-| Credential Storage Patterns | CRITICAL | `ASWebAuthenticationSession`, keychain token patterns, `kSecAttrSynchronizable` |
-| Keychain Sharing | MEDIUM | `kSecAttrAccessGroup`, `keychain-access-groups`, App Groups entitlement |
-| Certificate Trust | HIGH | `SecCertificate`, `SecTrust`, `SecTrustEvaluateAsyncWithError`, `SecIdentity` |
-| Migration — Legacy Stores | MEDIUM | `UserDefaults.removeObject`, `FileManager.removeItem`, first-launch flag pattern |
-| Common Anti-Patterns | CRITICAL | Top 10 AI-generated mistakes with correct/incorrect pairs |
-| Testing Security Code | MEDIUM | `XCTest`, protocol-based keychain mocks, Swift Testing, CI/CD strategies |
-| Compliance & OWASP Mapping | MEDIUM | OWASP M1, M3, M9, M10; MASVS controls; MASTG test cases |
-
-Risk levels: **CRITICAL** can lead to data exposure or auth bypass, **HIGH** weakens security or breaks cryptographic correctness, **MEDIUM** hurts reliability, testing, or auditability.
-
-The skill treats iOS 13 as the minimum deployment baseline, recommends iOS 17+ patterns for new code, and carries forward-looking guidance through iOS 26 (post-quantum ML-KEM and ML-DSA). Networking, server-side auth, App Transport Security, CloudKit encryption, and third-party crypto libraries fall outside its scope.
 
 ## Installation
 
@@ -101,6 +63,44 @@ Upload the contents of the `swift-security-expert/` folder (`SKILL.md` and every
 3. Ask your agent to use the "swift security expert" skill for security tasks.
 
 For where each tool expects skills to live, see the [Codex](https://developers.openai.com/codex/skills/#where-to-save-skills), [Claude](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#using-skills), and [Cursor](https://cursor.com/docs/context/skills#enabling-skills) docs.
+
+## Background
+
+AI coding assistants are unreliable on Apple security code. They reach for `UserDefaults` to hold tokens, gate access on a patchable `LAContext.evaluatePolicy()` boolean, drop `OSStatus` return codes on the floor, and reuse AES-GCM nonces. Each of these is a real vulnerability, not a style problem.
+
+This skill gives an agent the defaults and review guidance it needs to avoid those mistakes. It covers reviewing existing Swift security code, modernizing legacy storage, and implementing Keychain, biometric, and CryptoKit features from scratch. The guidance comes from Apple documentation, DTS engineer posts (Quinn "The Eskimo!"), WWDC sessions, and the OWASP MASTG rather than from the model's own recall.
+
+## Philosophy
+
+- **Non-opinionated.** It supplies verified patterns and Apple-documented behavior rather than mandating one architecture. Where several valid options exist (P256 vs Curve25519, AES-GCM vs ChaChaPoly, actor vs serial queue), it presents the tradeoffs and lets you choose.
+- **Correctness over coverage.** Reference files pair correct and incorrect examples and explain why the wrong one fails.
+- **Grounded.** Every non-obvious claim cites Apple docs, a WWDC session, or an OWASP control. The skill does not invent session numbers or version requirements.
+- **Built for work.** It targets review, fixes, and implementation, with a severity rating and an iOS version tag on every recommendation.
+
+## Features
+
+The skill covers fourteen client-side security domains. Each maps to a reference file the agent loads when the task needs it.
+
+| Domain | Risk | Key APIs |
+| --- | --- | --- |
+| Keychain Fundamentals | CRITICAL | `SecItemAdd`, `SecItemCopyMatching`, `SecItemUpdate`, `SecItemDelete`, `OSStatus` |
+| Keychain Item Classes | HIGH | `kSecClassGenericPassword`, `kSecClassInternetPassword`, `kSecClassKey`, `kSecClassCertificate`, `kSecClassIdentity` |
+| Keychain Access Control | CRITICAL | `kSecAttrAccessible*` (7 levels), `SecAccessControlCreateWithFlags`, `NSFileProtection` |
+| Biometric Authentication | CRITICAL | `LAContext`, `evaluatePolicy`, `SecAccessControlCreateWithFlags`, `.biometryCurrentSet`, `.biometryAny` |
+| Secure Enclave | HIGH | `SecureEnclave.P256.Signing.PrivateKey`, `SecureEnclave.isAvailable`, `kSecAttrTokenIDSecureEnclave` |
+| CryptoKit — Symmetric | HIGH | `SHA256`–`SHA3_256`, `HMAC`, `AES.GCM`, `ChaChaPoly`, `SymmetricKey` |
+| CryptoKit — Public Key | HIGH | `P256`, `P384`, `Curve25519`, `HKDF`, `HPKE` (iOS 17+), `MLKEM768`, `MLDSA65` (iOS 26+) |
+| Credential Storage Patterns | CRITICAL | `ASWebAuthenticationSession`, keychain token patterns, `kSecAttrSynchronizable` |
+| Keychain Sharing | MEDIUM | `kSecAttrAccessGroup`, `keychain-access-groups`, App Groups entitlement |
+| Certificate Trust | HIGH | `SecCertificate`, `SecTrust`, `SecTrustEvaluateAsyncWithError`, `SecIdentity` |
+| Migration — Legacy Stores | MEDIUM | `UserDefaults.removeObject`, `FileManager.removeItem`, first-launch flag pattern |
+| Common Anti-Patterns | CRITICAL | Top 10 AI-generated mistakes with correct/incorrect pairs |
+| Testing Security Code | MEDIUM | `XCTest`, protocol-based keychain mocks, Swift Testing, CI/CD strategies |
+| Compliance & OWASP Mapping | MEDIUM | OWASP M1, M3, M9, M10; MASVS controls; MASTG test cases |
+
+Risk levels: **CRITICAL** can lead to data exposure or auth bypass, **HIGH** weakens security or breaks cryptographic correctness, **MEDIUM** hurts reliability, testing, or auditability.
+
+The skill treats iOS 13 as the minimum deployment baseline, recommends iOS 17+ patterns for new code, and carries forward-looking guidance through iOS 26 (post-quantum ML-KEM and ML-DSA). Networking, server-side auth, App Transport Security, CloudKit encryption, and third-party crypto libraries fall outside its scope.
 
 ## Usage
 
