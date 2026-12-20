@@ -114,11 +114,11 @@ func storeCredential(account: String, secret: Data, service: String) throws {
 // Extractable via iTunes backup, iMazing, or objection
 UserDefaults.standard.set(apiToken, forKey: "auth_token")
 
-// ❌ WRONG — Hardcoded API key in source (found in 71% of iOS apps)
-let stripeKey = "sk_live_4eC39HqLyjWDarjtT1zdp7dc"
+// ❌ WRONG — Hardcoded API key in source (placeholder shown)
+let stripeKey = "YOUR_API_KEY"
 
 // ❌ WRONG — Secret in Info.plist (plaintext in IPA archive)
-// <key>API_SECRET</key><string>my-secret-key-12345</string>
+// <key>API_SECRET</key><string>YOUR_API_SECRET</string>
 
 // ❌ WRONG — NSKeyedArchiver to Documents directory (no encryption)
 let data = try NSKeyedArchiver.archivedData(
@@ -291,10 +291,10 @@ context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics,
 
 ### NSFileProtection Classes
 
-| Class               | Constant                                               | Accessible When                                   | Default? |
+| Class               | Protection type                                               | Accessible When                                   | Default? |
 | ------------------- | ------------------------------------------------------ | ------------------------------------------------- | -------- |
 | A: Complete         | `NSFileProtectionComplete`                             | Only when unlocked; key discarded ~10s after lock | No       |
-| B: Unless Open      | `NSFileProtectionCompleteUnlessOpen`                   | Already-open files remain accessible when locked  | No       |
+| B: Protected while closed | [Class B in Apple’s Data Protection guide](https://support.apple.com/guide/security/secb010e978a/web) | Already-open files remain accessible when locked  | No       |
 | C: Until First Auth | `NSFileProtectionCompleteUntilFirstUserAuthentication` | After first unlock, even when locked              | **Yes**  |
 | D: None             | `NSFileProtectionNone`                                 | Always; protected only by device UID              | No       |
 
@@ -326,7 +326,7 @@ func excludeFromBackup(url: URL) throws {
 
 ```swift
 // ❌ WRONG — Unencrypted plist
-UserDefaults.standard.set("Bearer eyJhbGciOiJSUzI1NiIs...", forKey: "authToken")
+UserDefaults.standard.set("Bearer YOUR_ACCESS_TOKEN", forKey: "authToken")
 
 // ❌ WRONG — Default file protection (Class C) for sensitive file
 try sensitiveData.write(to: documentsURL.appendingPathComponent("profile.dat"))
@@ -411,7 +411,7 @@ CCCrypt(CCOperation(kCCEncrypt), CCAlgorithm(kCCAlgorithmAES),
 let seed = srand(UInt32(time(nil)))  // Predictable seed
 
 // ❌ WRONG — Hardcoded key — fails MASTG-TEST-0213
-let key = SymmetricKey(data: "my-secret-key-1234567890123456".data(using: .utf8)!)
+let key = SymmetricKey(data: "YOUR_SYMMETRIC_KEY".data(using: .utf8)!)
 
 // ❌ WRONG — Static nonce (catastrophic if reused)
 let nonce = try AES.GCM.Nonce(data: Data(repeating: 0, count: 12))

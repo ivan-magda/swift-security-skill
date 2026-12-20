@@ -10,9 +10,9 @@ CLAUDE.md -> AGENTS.md                ← symlink for Claude Code compatibility
 README.md                              ← human-facing documentation
 LICENSE
 .claude-plugin/
-  plugin.json                          ← Claude Code plugin manifest
   marketplace.json                     ← Claude Code marketplace catalog
-swift-security-expert/
+plugin/.claude-plugin/                 ← Claude Code plugin manifest and icon
+plugin/skills/swift-security-expert/
   SKILL.md                             ← the skill: router, guidelines, behavioral rules
   references/
     keychain-fundamentals.md           ← SecItem* CRUD, query dictionaries, OSStatus
@@ -62,3 +62,11 @@ See `testing-security-code.md` for protocol-based mocking patterns. Key constrai
 **Out of scope:** App Transport Security, CloudKit encryption, server-side auth, WebAuthn relying party, code signing, jailbreak detection, third-party crypto libraries (OpenSSL, LibSodium).
 
 See `SKILL.md` for the full exclusion table with redirect suggestions.
+
+## Plugin files
+
+Edit `plugin/skills/swift-security-expert/SKILL.md` and its `references/` folder. Keep project instructions and tests outside `plugin/`.
+
+## Release checks
+
+See [RELEASING.md](RELEASING.md) for installation checks, versioning and the Claude Directory path.

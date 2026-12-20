@@ -36,10 +36,10 @@ CISA and the FBI classify hardcoded credentials as a formal "bad security practi
 ```swift
 // ❌ INCORRECT — Hardcoded API key discoverable via `strings` on the Mach-O binary
 struct APIConfig {
-    static let stripeSecretKey = "sk_live_51ABC123DEF456..."
-    static let firebaseAPIKey = "AIzaSyB1234567890abcdefg"
+    static let stripeSecretKey = "YOUR_STRIPE_SECRET"
+    static let firebaseAPIKey = "YOUR_FIREBASE_API_KEY"
 }
-// Attacker runs: strings MyApp.app/MyApp | grep "sk_live"
+// Compiling a real credential here would embed it in the app binary.
 ```
 
 **OWASP mapping:** Violates M1 (Improper Credential Usage), MASWE-0005, and CISA/FBI advisory item #8.
@@ -50,7 +50,7 @@ The `.xcconfig` pattern solves only the git-commit problem. When you reference `
 
 ```swift
 // ❌ INCORRECT — .xcconfig value compiled into Info.plist as plaintext
-// In Secrets.xcconfig:  MAPS_API_KEY = gm_pk_a1b2c3d4e5f6g7h8i9
+// In Secrets.xcconfig:  MAPS_API_KEY = YOUR_API_KEY
 // In Info.plist:         <key>MapsAPIKey</key><string>$(MAPS_API_KEY)</string>
 
 let apiKey = Bundle.main.infoDictionary?["MapsAPIKey"] as? String

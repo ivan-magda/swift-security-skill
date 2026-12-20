@@ -1,0 +1,24 @@
+{
+  "name": "swift-security-expert",
+  "version": "1.0.2",
+  "description": "An AI agent skill for secure credential storage and cryptography on Apple platforms. It covers Keychain Services, biometrics, CryptoKit, Secure Enclave, certificate trust and OWASP compliance.",
+  "author": {
+    "name": "Ivan Magda"
+  },
+  "repository": "https://github.com/ivan-magda/swift-security-skill",
+  "license": "MIT",
+  "keywords": [
+    "swift",
+    "security",
+    "ios",
+    "apple",
+    "keychain",
+    "cryptokit",
+    "biometric",
+    "owasp"
+  ],
+  "displayName": "Swift Security Expert",
+  "documentationUrl": "https://github.com/ivan-magda/swift-security-skill#readme",
+  "supportUrl": "https://github.com/ivan-magda/swift-security-skill/issues",
+  "homepage": "https://github.com/ivan-magda/swift-security-skill"
+}

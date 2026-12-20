@@ -101,7 +101,7 @@ import Security
 let teamID = "SKMME9E2Y8"
 let accessGroup = "\(teamID).com.example.SharedItems"
 
-let password = "s3cretT0ken".data(using: .utf8)!
+let password = "YOUR_PASSWORD".data(using: .utf8)!
 let addQuery: [String: Any] = [
     kSecClass as String:            kSecClassGenericPassword,
     kSecAttrService as String:      "com.example.authService",
